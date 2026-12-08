@@ -1,0 +1,51 @@
+{
+  "title": "GCU Quick Quiz",
+  "questions": [
+    {
+      "type": "classic",
+      "text": "What is Grand Canyon University's mascot?",
+      "timer": 15,
+      "max_points": 1000,
+      "options": [
+        "Antelopes",
+        "Sun Devils",
+        "Wildcats",
+        "Thunderbirds"
+      ],
+      "correct_index": 0
+    },
+    {
+      "type": "classic",
+      "text": "Which city is GCU's main campus in?",
+      "timer": 15,
+      "max_points": 1000,
+      "options": [
+        "Phoenix",
+        "Tucson",
+        "Flagstaff",
+        "Mesa"
+      ],
+      "correct_index": 0
+    },
+    {
+      "type": "classic",
+      "text": "What are GCU's school colors?",
+      "timer": 15,
+      "max_points": 1000,
+      "options": [
+        "Purple and white",
+        "Red and gold",
+        "Navy and silver",
+        "Green and black"
+      ],
+      "correct_index": 0
+    },
+    {
+      "type": "truefalse",
+      "text": "The campus wifi network at GCU is called LOPES.",
+      "timer": 10,
+      "max_points": 500,
+      "correct_bool": true
+    }
+  ]
+}

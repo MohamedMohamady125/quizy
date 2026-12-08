@@ -1,0 +1,35 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local data — never commit the database or the secret key
+data/wapa.db
+data/wapa.db-shm
+data/wapa.db-wal
+data/secret.key
+
+# OS noise
+.DS_Store
+
+# Local build artifacts, decks, recordings and submission bundles
+*.pptx
+*.docx
+*.xlsx
+*.tar.gz
+*.png
+*.jpg
+Sprint_Retro_Backlog/
+pics/
+ppics/
+shots/
+screenshots/
+_unused_third_party_avatars/
+demo_admin.mp4
+demo_live.mp4
+quizy-walkthrough.mp4
+patch_quizy.py
+go.sh
+h.sh
+data/questions_sprint_demo_backup.json

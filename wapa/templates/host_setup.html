@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="setup" id="setup-root" data-bank='{{ bank | tojson }}' data-quiz="{{ quiz_id or '' }}">
+  <div class="host-top">
+    <div class="logo">
+      <span class="tile mark"><img src="/logo.svg" alt="" width="48" height="48"></span>
+      <span class="stack"><span class="word">QUIZ<span class="hy">Y</span></span>
+      <span class="sub">QUIZ &amp; CONQUER</span></span>
+    </div>
+    <div class="host-top-actions">
+      {% if logged_in %}
+      <a class="pill" href="/admin">✎ Manage quizzes</a>
+      {% else %}
+      <a class="pill" href="/login?next=/admin">Professor login</a>
+      {% endif %}
+      <a class="pill" href="/">← Back</a>
+    </div>
+  </div>
+
+  <div class="setup-head">
+    <div>
+      <span class="label">Host setup</span>
+      <h1>Build your quiz</h1>
+      <p class="hint">Choose a saved quiz, pick which questions play (top to
+        bottom), set the music, and name the room.</p>
+    </div>
+  </div>
+
+  {% if quizzes %}
+  <label class="label" for="quiz-select">Quiz</label>
+  <select class="field" id="quiz-select" aria-label="Choose a saved quiz">
+    {% for qz in quizzes %}
+    <option value="{{ qz.id }}" {% if qz.id == quiz_id %}selected{% endif %}>
+      {{ qz.title }} · {{ qz.n }} question{{ '' if qz.n == 1 else 's' }}
+    </option>
+    {% endfor %}
+  </select>
+  {% else %}
+  <p class="hint">No saved quizzes yet.
+    <a class="link" href="/login?next=/admin">Log in</a> to build one.</p>
+  {% endif %}
+
+  <label class="label" for="quiz-title">Room name</label>
+  <input class="field quiz-title" id="quiz-title" maxlength="60"
+         value="{{ default_title }}" placeholder="Room name" aria-label="Room name">
+
+  <div class="toolbar">
+    <div class="filters" id="filters" role="tablist" aria-label="Filter by type">
+      <button class="fchip active" data-type="all">All</button>
+      <button class="fchip" data-type="classic">Classic</button>
+      <button class="fchip" data-type="truefalse">True / False</button>
+      <button class="fchip" data-type="type">Type answer</button>
+      <button class="fchip" data-type="order">Order it</button>
+    </div>
+    <div class="toolbar-right">
+      <button class="pill" id="select-all">Select all</button>
+      <button class="pill" id="clear-all">Clear</button>
+    </div>
+  </div>
+
+  <div class="q-list" id="q-list" aria-label="Question bank"></div>
+
+  <div class="setup-settings">
+    <label class="label" for="music-track">Background music</label>
+    <select class="field" id="music-track" aria-label="Background music track">
+      {% for t in music_tracks %}
+      <option value="{{ t.url }}" data-id="{{ t.id }}">{{ t.label }}</option>
+      {% endfor %}
+    </select>
+    <label class="toggle">
+      <input type="checkbox" id="music" checked>
+      <span>Play music on the host speaker</span>
+    </label>
+    <label class="toggle">
+      <input type="checkbox" id="music-board" checked>
+      <span>Keep music playing at the leaderboard</span>
+    </label>
+    <label class="toggle">
+      <input type="checkbox" id="reduce">
+      <span>Reduce motion &amp; sound (accessibility)</span>
+    </label>
+  </div>
+
+  <div class="setup-bar">
+    <div class="summary">
+      <b id="sel-count">0</b> questions selected
+      <span class="summary-sep">·</span>
+      <span id="sel-time">0s</span> total
+    </div>
+    <button class="btn btn-gold" id="create-room" disabled>Create room →</button>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script type="module" src="{{ url_for('static', filename='js/setup.js') }}"></script>
+{% endblock %}

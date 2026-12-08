@@ -1,0 +1,44 @@
+<section id="p-game" class="scene hidden">
+  <div class="player-top">
+    <div class="logo"><span class="tile mark"><img src="/logo.svg" alt="" width="48" height="48"></span>
+      <span class="stack"><span class="word">QUIZ<span class="hy">Y</span></span></span></div>
+    <span class="pill" id="p-status">Waiting…</span>
+    <button class="pill" id="p-sound" type="button" aria-pressed="false">Sound off</button>
+  </div>
+
+  <!-- waiting room -->
+  <div id="p-wait" style="display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:20px;">
+    <h1>You're in!</h1>
+    <div class="avatar-big" id="p-myavatar"></div>
+    <div style="font-size:20px;font-weight:800;" id="p-myname"></div>
+    <p class="hint" style="text-align:center;">Watch the host screen — the game starts soon.</p>
+  </div>
+
+  <!-- live question: four shape tiles, no text -->
+  <div id="p-question" class="hidden" style="display:flex;flex-direction:column;flex:1;">
+    <h1 id="p-qnum" style="font-size:20px;">Question</h1>
+    <p class="hint" id="p-hint">Tap the shape that matches your answer on the host screen.</p>
+    <div class="p-tiles" id="p-tiles"></div>
+  </div>
+
+  <!-- aria-live confirmation (spec §11.10) -->
+  <div id="p-locked" class="hidden locked-note" aria-live="polite">Answer locked in ✓</div>
+
+  <!-- per-question result -->
+  <div id="p-result" class="hidden result"></div>
+
+  <!-- between-question rank -->
+  <div id="p-board" class="hidden" style="margin-top:auto;">
+    <div class="result" style="background:var(--surface);">
+      <div class="lbl">Your rank</div>
+      <div class="big" id="p-rank">–</div>
+      <div class="lbl"><span id="p-score">0</span> points</div>
+    </div>
+  </div>
+
+  <!-- final placement -->
+  <div id="p-final" class="hidden" style="margin-top:auto;text-align:center;">
+    <h1 id="p-place"></h1>
+    <div class="result" style="background:var(--surface);" id="p-stats"></div>
+  </div>
+</section>

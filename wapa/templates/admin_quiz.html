@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Edit {{ quiz.title }} — Quizy{% endblock %}
+{% block content %}
+<div class="admin" id="editor-root"
+     data-quiz='{{ quiz | tojson }}' data-csrf="{{ csrf_token() }}">
+  <div class="host-top">
+    <div class="logo">
+      <span class="tile mark"><img src="/logo.svg" alt="" width="48" height="48"></span>
+      <span class="stack"><span class="word">QUIZ<span class="hy">Y</span></span>
+      <span class="sub">QUIZ EDITOR</span></span>
+    </div>
+    <div class="host-top-actions">
+      <a class="pill" href="/admin">← All quizzes</a>
+      <a class="pill" href="/host?quiz={{ quiz.id }}">▶ Start this quiz</a>
+    </div>
+  </div>
+
+  <div class="admin-head">
+    <form method="post" action="/admin/quiz/{{ quiz.id }}/rename" class="rename-form">
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+      <span class="label">Quiz name</span>
+      <div class="rename-row">
+        <input class="field" name="title" value="{{ quiz.title }}" maxlength="60" required>
+        <button class="btn btn-purple sm" type="submit">Rename</button>
+      </div>
+    </form>
+  </div>
+
+  {% if request.args.get('imported') %}
+  <p class="import-note" role="status">
+    Imported {{ request.args.get('imported') }} question(s) from the Kahoot! file{%
+    if request.args.get('skipped', '0') != '0' %} — {{ request.args.get('skipped') }}
+    row(s) skipped (no correct answer or too few options){% endif %}.
+  </p>
+  {% endif %}
+
+  <div class="editor-bar">
+    <h2 id="q-head">Questions</h2>
+    <a class="btn" id="export-csv" href="/admin/quiz/{{ quiz.id }}/export.csv"
+       download>Export CSV</a>
+    <button class="btn btn-gold" id="add-q">+ Add question</button>
+  </div>
+
+  <div id="q-editor-list" class="q-editor-list" aria-label="Questions"></div>
+
+  <div id="q-form-slot"></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script type="module" src="{{ url_for('static', filename='js/admin.js') }}"></script>
+{% endblock %}

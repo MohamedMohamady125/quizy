@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block body_class %}projector{% endblock %}
+{% block content %}
+<div class="host" id="host-root">
+  {% include "host_lobby.html" %}
+  {% include "host_question.html" %}
+  {% include "host_reveal.html" %}
+  {% include "host_leaderboard.html" %}
+  {% include "host_winners.html" %}
+</div>
+{% endblock %}
+{% block scripts %}
+<script type="module" src="{{ url_for('static', filename='js/host.js') }}"></script>
+{% endblock %}

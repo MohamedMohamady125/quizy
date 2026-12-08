@@ -1,0 +1,15 @@
+[Unit]
+Description=Wa-Pa trivia server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=mohamed
+WorkingDirectory=/opt/wapa
+ExecStart=/opt/wapa/venv/bin/python /opt/wapa/run.py
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

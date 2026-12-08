@@ -1,0 +1,21 @@
+<section id="p-avatar" class="scene hidden">
+  <div class="player-top">
+    <div class="logo"><span class="tile mark"><img src="/logo.svg" alt="" width="48" height="48"></span>
+      <span class="stack"><span class="word">QUIZ<span class="hy">Y</span></span></span></div>
+    <span class="pill">Step 2 of 3 · Choose avatar</span>
+  </div>
+
+  <h1>Pick your Lope</h1>
+  <div class="avatar-pick">
+    <div class="avatar-big selected" id="avatar-big"></div>
+    <div class="avatar-nav">
+      <button id="av-prev" aria-label="Previous avatar">‹</button>
+      <button class="shuffle" id="av-shuffle">Shuffle ⇄</button>
+      <button id="av-next" aria-label="Next avatar">›</button>
+    </div>
+    <input class="field" id="nickname" maxlength="12" placeholder="Nickname" aria-label="Nickname">
+    <p class="hint">Max 12 characters · filtered word list</p>
+    <div class="err" id="av-err" role="alert"></div>
+    <button class="btn btn-gold" id="lock-in" style="width:100%;">Lock it in</button>
+  </div>
+</section>

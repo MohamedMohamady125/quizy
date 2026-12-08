@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Save your recovery code — Quizy{% endblock %}
+{% block content %}
+<div class="auth">
+  <div class="auth-card">
+    <a class="logo" href="/">
+      <span class="tile mark"><img src="/logo.svg" alt="" width="48" height="48"></span>
+      <span class="stack"><span class="word">QUIZ<span class="hy">Y</span></span>
+      <span class="sub">ACCOUNT CREATED</span></span>
+    </a>
+    <h1>Save your recovery code</h1>
+    <p class="auth-rule">Write this down now. It's shown only once and lets you
+      reset your password if you forget your security answer. We can't show it
+      again.</p>
+    <div class="recovery-code" role="status">{{ recovery_code }}</div>
+    <button class="btn btn-ghost auth-submit" type="button" id="copy-code">Copy code</button>
+    <a class="btn btn-gold auth-submit" href="/admin">I've saved it — go to admin</a>
+  </div>
+</div>
+<script>
+  document.getElementById('copy-code').addEventListener('click', function(){
+    navigator.clipboard.writeText("{{ recovery_code }}").then(()=>{
+      this.textContent = "Copied ✓";
+    }).catch(()=>{ this.textContent = "Copy failed — write it down"; });
+  });
+</script>
+{% endblock %}

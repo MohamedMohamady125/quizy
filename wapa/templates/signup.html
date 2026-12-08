@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Create account — Quizy{% endblock %}
+{% block content %}
+<div class="auth">
+  <div class="auth-card">
+    <a class="logo" href="/">
+      <span class="tile mark"><img src="/logo.svg" alt="" width="48" height="48"></span>
+      <span class="stack"><span class="word">QUIZ<span class="hy">Y</span></span>
+      <span class="sub">CREATE PROFESSOR ACCOUNT</span></span>
+    </a>
+    <h1>Create your account</h1>
+    {% if error %}<div class="auth-error" role="alert">{{ error }}</div>{% endif %}
+    <form method="post" action="/signup" class="auth-form" autocomplete="on">
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+      <label class="label" for="name">Your name</label>
+      <input class="field" id="name" name="name" required autofocus
+             value="{{ form.name if form }}" placeholder="Dr. Jane Doe">
+      <label class="label" for="email">Email</label>
+      <input class="field" id="email" name="email" type="email" required
+             autocomplete="email" value="{{ form.email if form }}" placeholder="you@gcu.edu">
+      <label class="label" for="password">Password</label>
+      <input class="field" id="password" name="password" type="password" required
+             autocomplete="new-password" placeholder="8+ chars, upper, lower & a number">
+      <div class="auth-rule">Use at least 8 characters with upper- and lower-case
+        letters and a number.</div>
+
+      <div class="auth-sep">For password recovery (no email is sent — this is offline)</div>
+      <label class="label" for="security_question">Security question</label>
+      <input class="field" id="security_question" name="security_question" required
+             value="{{ form.security_question if form }}"
+             placeholder="e.g. What was your first pet's name?">
+      <label class="label" for="security_answer">Answer</label>
+      <input class="field" id="security_answer" name="security_answer" required
+             placeholder="Your answer">
+
+      <button class="btn btn-gold auth-submit" type="submit">Create account</button>
+    </form>
+    <div class="auth-links">
+      <a class="link" href="/login">I already have an account</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

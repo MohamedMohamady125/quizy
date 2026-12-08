@@ -1,0 +1,212 @@
+/* Wa-Pa — added screens (auth, admin, editor, blacklist), the global
+   accessibility/sound panel, and the high-contrast + text-size themes.
+   The original tokens in wapa.css are untouched; the contrast themes below are
+   opt-in overrides a viewer chooses, never a change to the measured defaults. */
+
+/* ---- shared bits --------------------------------------------------------- */
+.host-top-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+.host-top-actions .pill{cursor:pointer;text-decoration:none;}
+.link{color:var(--gold);text-decoration:underline;font-weight:600;}
+.btn.sm{font-size:15px;padding:10px 16px;border-radius:12px;box-shadow:none;}
+.btn.sm:active{transform:translateY(2px);}
+.btn.danger,.pill.sm.danger,.bl-x{color:#ffd9de;}
+.btn-ghost.danger{border-color:rgba(194,43,63,.6);color:#ff9fab;}
+.pill.sm{font-size:13px;padding:6px 12px;cursor:pointer;border:none;}
+
+/* ======================================================================== */
+/* AUTH (login / signup / forgot / recovery)                                */
+/* ======================================================================== */
+.auth{min-height:100vh;display:grid;place-items:center;padding:32px 18px;
+  background:radial-gradient(1000px 600px at 70% 15%,#3a1b6e 0%,var(--ink) 60%);}
+.auth-card{width:100%;max-width:440px;background:var(--surface);border-radius:20px;
+  padding:32px 28px;box-shadow:0 20px 60px rgba(0,0,0,.4);
+  border:1px solid rgba(255,255,255,.08);}
+.auth-card .logo{margin-bottom:18px;text-decoration:none;}
+.auth-card h1{font-size:28px;font-weight:900;margin:0 0 18px;}
+.auth-form{display:flex;flex-direction:column;gap:6px;}
+.auth-form .label{margin-top:10px;}
+.auth-form .field{margin-bottom:2px;}
+.auth-submit{margin-top:18px;width:100%;}
+.auth-links{display:flex;justify-content:space-between;gap:12px;margin-top:18px;
+  flex-wrap:wrap;font-size:14px;}
+.auth-error{background:rgba(194,43,63,.18);border:1px solid var(--red);
+  color:#ffd0d6;padding:12px 14px;border-radius:12px;margin-bottom:14px;font-weight:600;}
+.auth-notice{background:rgba(14,122,77,.18);border:1px solid var(--green);
+  color:#bff0d8;padding:12px 14px;border-radius:12px;margin-bottom:14px;font-weight:600;}
+.auth-rule{font-size:13px;color:#b9a9d9;margin:4px 0 2px;line-height:1.5;}
+.auth-sep{margin:18px 0 4px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--gold);font-weight:800;border-top:1px solid rgba(255,255,255,.1);padding-top:16px;}
+.auth-or{text-align:center;color:#9d8dc0;font-size:13px;margin:8px 0;}
+.recovery-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:28px;
+  font-weight:800;letter-spacing:3px;text-align:center;background:var(--ink);
+  color:var(--gold);border:2px dashed var(--gold);border-radius:14px;
+  padding:20px;margin:16px 0;user-select:all;}
+
+/* ======================================================================== */
+/* ADMIN console + editor                                                   */
+/* ======================================================================== */
+.admin{min-height:100vh;padding:32px 40px 120px;
+  background:radial-gradient(1200px 700px at 80% 10%,#311760 0%,var(--ink) 55%);}
+.admin-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;
+  flex-wrap:wrap;margin:22px 0 20px;}
+.admin-head h1{font-size:clamp(26px,5vw,38px);font-weight:900;margin:8px 0 6px;}
+.admin-new{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+.admin-new .field{min-width:200px;margin:0;}
+
+.import-box{display:flex;justify-content:space-between;align-items:center;gap:20px;
+  flex-wrap:wrap;background:var(--surface);border:1px solid rgba(255,255,255,.08);
+  border-radius:16px;padding:16px 18px;margin:0 0 20px;}
+.import-box .hint{margin:6px 0 0;max-width:560px;}
+.import-box .error{background:rgba(194,43,63,.18);border:1px solid var(--red);
+  border-radius:10px;padding:8px 12px;margin:10px 0 0;font-size:14px;}
+.import-note{background:rgba(63,217,201,.12);border:1px solid #3fd9c9;
+  border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:14px;}
+
+.quiz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;}
+.quiz-card{background:var(--surface);border:1px solid rgba(255,255,255,.08);
+  border-radius:16px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px;}
+.quiz-card-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;}
+.quiz-card-top h2{font-size:20px;font-weight:800;margin:0;}
+.qc-count{font-size:12px;color:var(--gold);font-weight:700;white-space:nowrap;}
+.quiz-card-meta{font-size:12px;color:#9d8dc0;}
+.quiz-card-actions{display:flex;gap:8px;margin-top:4px;align-items:center;flex-wrap:wrap;}
+.quiz-card-actions form{margin:0;}
+
+.rename-form{width:100%;}
+.rename-row{display:flex;gap:10px;align-items:center;max-width:560px;}
+.rename-row .field{margin:0;}
+
+.editor-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;
+  margin:10px 0 16px;flex-wrap:wrap;}
+.editor-bar h2{font-size:22px;font-weight:800;margin:0;}
+.q-editor-list{display:flex;flex-direction:column;gap:12px;}
+.q-edit-card{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;
+  background:var(--surface);border:1px solid rgba(255,255,255,.08);border-radius:14px;
+  padding:16px 18px;}
+.qe-main{min-width:0;flex:1;display:flex;flex-direction:column;gap:8px;}
+.qe-top{display:flex;align-items:center;gap:10px;}
+.qe-text{font-size:17px;font-weight:700;line-height:1.3;}
+.qe-ans{font-size:14px;color:#cdbfe6;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;}
+.qe-ans span{text-transform:uppercase;letter-spacing:1.5px;font-size:11px;font-weight:700;color:var(--gold);}
+.qe-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end;}
+
+.q-form{background:var(--surface-2);border:1px solid rgba(255,255,255,.12);
+  border-radius:16px;padding:20px 20px 18px;margin-top:16px;display:flex;flex-direction:column;gap:10px;}
+.q-form h3{margin:0 0 6px;font-size:20px;font-weight:800;}
+.qf-field{display:flex;flex-direction:column;gap:6px;}
+.qf-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.qf-options{display:flex;flex-direction:column;gap:10px;}
+.qf-opt-row{display:flex;align-items:center;gap:12px;}
+.qf-opt-row input[type=radio]{width:22px;height:22px;flex:none;accent-color:var(--gold);cursor:pointer;}
+.qf-opt{flex:1;margin:0;}
+.qf-actions{display:flex;gap:10px;margin-top:8px;}
+.qf-err{background:rgba(194,43,63,.18);border:1px solid var(--red);color:#ffd0d6;
+  padding:10px 12px;border-radius:10px;font-weight:600;}
+.q-form textarea.field{resize:vertical;font-family:inherit;}
+
+/* blacklist */
+.bl-list{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;}
+.bl-chip{display:inline-flex;align-items:center;gap:8px;background:var(--surface);
+  border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:8px 8px 8px 16px;
+  font-weight:700;}
+.bl-word{font-size:15px;}
+.bl-x{border:none;background:rgba(194,43,63,.25);color:#ffc2cb;width:26px;height:26px;
+  border-radius:50%;font-size:18px;line-height:1;cursor:pointer;font-weight:800;}
+.bl-x:hover{background:var(--red);color:#fff;}
+
+/* settings form */
+.settings-form{display:flex;flex-direction:column;gap:20px;max-width:560px;}
+.sfs{border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:18px 18px 20px;
+  display:flex;flex-direction:column;gap:10px;background:var(--surface);}
+.sfs legend{padding:0 8px;font-weight:800;color:var(--gold);font-size:13px;
+  letter-spacing:1.5px;text-transform:uppercase;}
+.sfs .field{margin:0;}
+
+/* ======================================================================== */
+/* Accessibility & sound panel (global, every screen)                        */
+/* ======================================================================== */
+.aset-fab{position:fixed;right:18px;bottom:18px;z-index:9000;display:inline-flex;
+  align-items:center;gap:8px;background:var(--gold);color:#3A1C00;border:none;
+  border-radius:999px;padding:12px 18px;font-weight:800;font-size:15px;cursor:pointer;
+  box-shadow:0 8px 24px rgba(0,0,0,.4);font-family:inherit;}
+.aset-fab span[aria-hidden]{font-size:18px;}
+.aset-panel{position:fixed;right:18px;bottom:72px;z-index:9001;width:min(360px,92vw);
+  background:var(--surface);border:1px solid rgba(255,255,255,.14);border-radius:18px;
+  padding:18px;box-shadow:0 24px 60px rgba(0,0,0,.5);display:flex;flex-direction:column;gap:14px;}
+.aset-title{display:flex;justify-content:space-between;align-items:center;
+  font-weight:800;font-size:17px;}
+.aset-x{background:none;border:none;color:var(--mist);font-size:26px;line-height:1;
+  cursor:pointer;padding:0 4px;}
+.aset-row{display:flex;flex-direction:column;gap:8px;}
+.aset-lab{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;color:var(--gold);}
+.aset-seg{display:flex;gap:6px;background:var(--ink);border-radius:12px;padding:4px;}
+.aset-opt{flex:1;border:none;background:transparent;color:var(--mist);font-family:inherit;
+  font-weight:700;font-size:14px;padding:9px 6px;border-radius:9px;cursor:pointer;}
+.aset-opt.on{background:var(--gold);color:#3A1C00;}
+.aset-checks{display:flex;flex-direction:column;gap:12px;}
+.aset-check{display:flex;align-items:center;gap:12px;font-size:15px;cursor:pointer;font-weight:600;}
+.aset-check input{width:22px;height:22px;flex:none;accent-color:var(--gold);cursor:pointer;}
+.aset-rangewrap{display:flex;align-items:center;gap:12px;}
+.aset-range{flex:1;accent-color:var(--gold);height:6px;cursor:pointer;}
+.aset-volval{font-weight:800;font-size:14px;min-width:42px;text-align:right;}
+.aset-select{width:100%;}
+.aset-note{font-size:12px;color:#9d8dc0;margin:0;}
+select.field,.aset-select{appearance:auto;}
+
+@media (max-width:560px){
+  .admin{padding:20px 16px 110px;}
+  .qf-grid{grid-template-columns:1fr;}
+  .q-edit-card{flex-direction:column;}
+  .qe-actions{justify-content:flex-start;}
+  .aset-fab .aset-fab-txt{display:none;}
+}
+
+/* ======================================================================== */
+/* High-contrast themes (opt-in, WCAG). Override the tokens, not the file.   */
+/* ======================================================================== */
+:root[data-contrast="high"]{
+  --ink:#0B0616; --mist:#FFFFFF; --violet:#9B78E6;
+  --surface:#1C1030; --surface-2:#271642;
+  --gold:#FFD35C;
+}
+:root[data-contrast="high"] .hint,
+:root[data-contrast="high"] .quiz-card-meta,
+:root[data-contrast="high"] .aset-note,
+:root[data-contrast="high"] .auth-rule{color:#E7DEFB;}
+:root[data-contrast="high"] .field{border-color:rgba(255,255,255,.5);}
+
+:root[data-contrast="max"]{
+  --ink:#000000; --mist:#FFFFFF; --violet:#D8C6FF;
+  --surface:#000000; --surface-2:#0A0A0A; --purple:#7A3FD6;
+  --gold:#FFE23D;
+}
+:root[data-contrast="max"] body{background:#000;}
+:root[data-contrast="max"] .host,
+:root[data-contrast="max"] .admin,
+:root[data-contrast="max"] .auth{background:#000;}
+:root[data-contrast="max"] .field,
+:root[data-contrast="max"] .quiz-card,
+:root[data-contrast="max"] .q-edit-card,
+:root[data-contrast="max"] .auth-card,
+:root[data-contrast="max"] .sfs,
+:root[data-contrast="max"] .aset-panel{border:2px solid #fff;}
+:root[data-contrast="max"] .hint,
+:root[data-contrast="max"] .quiz-card-meta,
+:root[data-contrast="max"] .auth-rule,
+:root[data-contrast="max"] .aset-note{color:#fff;}
+:root[data-contrast="max"] .btn-purple{background:#3A1C6E;}
+
+/* ---- True/False reveal distribution (full-width rows, like classic) ------ */
+.dist.tf-dist{grid-template-columns:1fr;max-width:760px;gap:16px;}
+.dist.tf-dist .tf-lab{width:92px;flex:none;margin:0;font-weight:900;font-size:22px;letter-spacing:.5px;}
+
+/* ---- text size (reliable zoom on the content root) ----------------------
+   The host game display (body.projector) is a shared projector whose layout is
+   engineered to fit the viewport exactly and already uses very large type, so a
+   viewer's personal text-size must NOT rescale it (that would clip it). Every
+   other screen — player phone, admin, auth, start — scrolls and scales fine. */
+:root[data-font="l"] body:not(.projector){zoom:1.10;}
+:root[data-font="xl"] body:not(.projector){zoom:1.20;}
+/* Keep the floating controls from scaling off-screen at the largest size. */
+:root[data-font="xl"] .aset-fab,:root[data-font="xl"] .aset-panel,
+:root[data-font="l"] .aset-fab,:root[data-font="l"] .aset-panel{zoom:1;}

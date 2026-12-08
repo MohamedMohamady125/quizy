@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="host">
+  <div class="host-top">
+    <div class="logo">
+      <span class="tile mark"><img src="/logo.svg" alt="" width="48" height="48"></span>
+      <span class="stack"><span class="word">QUIZ<span class="hy">Y</span></span>
+      <span class="sub">QUIZ &amp; CONQUER</span></span>
+    </div>
+    <div class="right">
+      <button class="pill" id="music-pill" aria-pressed="true">♪ Music on</button>
+      {% if logged_in %}
+      <a class="pill" href="/admin">✎ Admin console</a>
+      {% else %}
+      <a class="pill" href="/login?next=/admin">Professor login</a>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="start-body">
+    <div class="start-copy">
+      <span class="label">Grand Canyon University · Quizy</span>
+      <h1>Make every<br>question<br><span class="accent">a moment.</span></h1>
+      <p class="lede">Quizy is a self-hosted trivia arena that runs on a Raspberry
+        Pi&nbsp;3 on your own network. Players join from their phones — the game
+        never leaves the room.</p>
+      <div class="start-cta">
+        <a class="btn btn-gold" href="/host">Host a Game</a>
+        <a class="btn btn-purple" href="/play">Join a Game</a>
+        <button class="btn btn-ghost" id="how-btn" aria-haspopup="dialog">How to Play</button>
+      </div>
+    </div>
+
+    <div class="orbit" aria-hidden="true">
+      <div class="ring spin"></div>
+      <div class="ring" style="inset:14%"></div>
+      <div class="disc breathe">Q</div>
+      <div class="shape s1 drift1 shape-triangle"></div>
+      <div class="shape s2 drift2 shape-violet"></div>
+      <div class="shape s3 drift3 shape-diamond"></div>
+      <div class="shape s4 drift4 shape-circle"></div>
+    </div>
+  </div>
+
+  <div class="start-foot">
+    <span id="addr">running on {{ request.host }}</span>
+    <span>© 2026 Quizy · Mohamed Mohamady</span>
+  </div>
+</div>
+
+<script>
+  document.getElementById('how-btn').addEventListener('click', function(){
+    alert("How to play:\n\n1. Host starts a game on the Pi.\n2. Players scan the QR or type the 6-digit Game ID on their phone.\n3. Pick an avatar + nickname.\n4. When a question appears, tap the matching shape on your phone — fastest correct answers score the most.");
+  });
+</script>
+{% endblock %}
+{% block scripts %}
+<script type="module" src="{{ url_for('static', filename='js/start.js') }}"></script>
+{% endblock %}

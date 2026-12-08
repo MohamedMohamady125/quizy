@@ -1,0 +1,37 @@
+<section id="scene-question" class="scene hidden">
+  <div class="q-head">
+    <span class="pill" id="q-counter">Q 1 · CLASSIC — single answer</span>
+    <div class="logo">
+      <span class="tile mark"><img src="/logo.svg" alt="" width="48" height="48"></span>
+      <span class="stack"><span class="word">QUIZ<span class="hy">Y</span></span>
+      <span class="sub">QUIZ &amp; CONQUER</span></span>
+    </div>
+    <span class="pill" id="q-answered">0 answered</span>
+  </div>
+
+  <div class="q-main">
+    <div class="timer-ring" id="timer">
+      <svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="10"/>
+        <circle id="timer-arc" cx="60" cy="60" r="52" fill="none" stroke="var(--gold)"
+                stroke-width="10" stroke-linecap="round"
+                stroke-dasharray="326.7" stroke-dashoffset="0"/>
+      </svg>
+      <div class="num"><b id="timer-num">20</b><small>sec left</small></div>
+    </div>
+    <div class="q-card" id="q-text">—</div>
+    <div class="q-max"><b id="q-points">1000</b><small>max points</small></div>
+  </div>
+
+  <div class="tiles" id="tiles"></div>
+
+  <div class="progress">
+    <div class="bar"><span id="pbar"></span></div>
+    <span class="count" id="locked-count">0 of 0 locked in</span>
+  </div>
+
+  <div class="host-top" style="margin-top:16px;justify-content:flex-end;gap:10px;">
+    <button class="btn btn-ghost" id="extend-btn" style="font-size:16px;padding:12px 20px;">+10&nbsp;sec</button>
+    <button class="btn btn-purple" id="skip-btn" style="font-size:16px;padding:12px 20px;">Skip →</button>
+  </div>
+</section>

@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Settings — Quizy{% endblock %}
+{% block content %}
+<div class="admin">
+  <div class="host-top">
+    <div class="logo">
+      <span class="tile mark"><img src="/logo.svg" alt="" width="48" height="48"></span>
+      <span class="stack"><span class="word">QUIZ<span class="hy">Y</span></span>
+      <span class="sub">DEFAULT SETTINGS</span></span>
+    </div>
+    <div class="host-top-actions">
+      <a class="pill" href="/admin">← Admin</a>
+    </div>
+  </div>
+
+  <div class="admin-head">
+    <div>
+      <span class="label">Defaults</span>
+      <h1>Music &amp; accessibility defaults</h1>
+      <p class="hint">These are the starting values for every screen. Players and
+        hosts can still override them on their own device from the
+        “Accessibility &amp; sound” panel.</p>
+    </div>
+  </div>
+
+  {% if saved %}<div class="auth-notice">Settings saved.</div>{% endif %}
+
+  <form method="post" action="/admin/settings" class="settings-form">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+
+    <fieldset class="sfs">
+      <legend>Music</legend>
+      <label class="label" for="music_track">Default track</label>
+      <select class="field" id="music_track" name="music_track">
+        {% for t in tracks %}
+        <option value="{{ t.id }}" {% if s.music_track == t.id %}selected{% endif %}>{{ t.label }}</option>
+        {% endfor %}
+      </select>
+
+      <label class="label" for="music_volume">Default volume: <span id="vol-label">{{ s.music_volume }}</span>%</label>
+      <input class="aset-range" type="range" id="music_volume" name="music_volume"
+             min="0" max="100" value="{{ s.music_volume }}"
+             oninput="document.getElementById('vol-label').textContent=this.value">
+
+      <label class="toggle">
+        <input type="checkbox" name="music_on" {% if s.music_on %}checked{% endif %}>
+        <span>Music on by default</span>
+      </label>
+      <label class="toggle">
+        <input type="checkbox" name="music_on_leaderboard" {% if s.music_on_leaderboard %}checked{% endif %}>
+        <span>Keep music playing at the leaderboard</span>
+      </label>
+    </fieldset>
+
+    <fieldset class="sfs">
+      <legend>Accessibility</legend>
+      <label class="label" for="default_contrast">Default contrast</label>
+      <select class="field" id="default_contrast" name="default_contrast">
+        <option value="default" {% if s.default_contrast == 'default' %}selected{% endif %}>Default</option>
+        <option value="high" {% if s.default_contrast == 'high' %}selected{% endif %}>High contrast</option>
+        <option value="max" {% if s.default_contrast == 'max' %}selected{% endif %}>Maximum contrast</option>
+      </select>
+    </fieldset>
+
+    <button class="btn btn-gold" type="submit">Save settings</button>
+  </form>
+</div>
+{% endblock %}

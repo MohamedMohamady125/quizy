@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Admin — Quizy{% endblock %}
+{% block content %}
+<div class="admin">
+  <div class="host-top">
+    <div class="logo">
+      <span class="tile mark"><img src="/logo.svg" alt="" width="48" height="48"></span>
+      <span class="stack"><span class="word">QUIZ<span class="hy">Y</span></span>
+      <span class="sub">ADMIN CONSOLE</span></span>
+    </div>
+    <div class="host-top-actions">
+      <span class="pill">👤 {{ current_name }}</span>
+      <a class="pill" href="/admin/blacklist">🚫 Blacklist</a>
+      <a class="pill" href="/admin/settings">⚙ Settings</a>
+      <a class="pill" href="/logout">Log out</a>
+    </div>
+  </div>
+
+  <div class="admin-head">
+    <div>
+      <span class="label">Your quizzes</span>
+      <h1>Manage quizzes</h1>
+      <p class="hint">Build, edit, start or delete quizzes and their questions.
+        {{ blacklist_count }} words in the nickname blacklist.</p>
+    </div>
+    <form method="post" action="/admin/quiz/new" class="admin-new">
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+      <input class="field" name="title" placeholder="New quiz name" maxlength="60" required>
+      <button class="btn btn-gold" type="submit">+ New quiz</button>
+    </form>
+  </div>
+
+  <div class="import-box">
+    <div>
+      <span class="label">Kahoot! import</span>
+      <p class="hint">Upload a Kahoot! spreadsheet (.xlsx), a quiz CSV exported from
+        Quizy or another game, or a post-game report — it becomes a new quiz here.
+        Have the PDF report? Convert it to .xlsx first, then upload it.</p>
+      {% if import_error %}<p class="error" role="alert">{{ import_error }}</p>{% endif %}
+    </div>
+    <form method="post" action="/admin/quiz/import" enctype="multipart/form-data" class="admin-new">
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+      <input class="field" type="file" name="file" accept=".xlsx,.csv" required
+             aria-label="Kahoot! spreadsheet file">
+      <button class="btn btn-purple" type="submit">Import ↑</button>
+    </form>
+  </div>
+
+  <div class="quiz-grid">
+    {% for q in quizzes %}
+    <div class="quiz-card">
+      <div class="quiz-card-top">
+        <h2>{{ q.title }}</h2>
+        <span class="qc-count">{{ q.n }} question{{ '' if q.n == 1 else 's' }}</span>
+      </div>
+      <div class="quiz-card-meta">
+        {% if q.owner_name %}by {{ q.owner_name }} · {% endif %}updated {{ q.updated_at }}
+      </div>
+      <div class="quiz-card-actions">
+        <a class="btn btn-purple sm" href="/admin/quiz/{{ q.id }}">Edit</a>
+        <a class="btn btn-gold sm" href="/host?quiz={{ q.id }}">Start</a>
+        <form method="post" action="/admin/quiz/{{ q.id }}/delete"
+              onsubmit="return confirm('Delete “{{ q.title }}” and all its questions?');">
+          <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+          <button class="btn btn-ghost sm danger" type="submit">Delete</button>
+        </form>
+      </div>
+    </div>
+    {% else %}
+    <p class="hint">No quizzes yet — create your first one above.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

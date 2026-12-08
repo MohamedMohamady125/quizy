@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}Blacklist — Quizy{% endblock %}
+{% block content %}
+<div class="admin" id="bl-root" data-csrf="{{ csrf_token() }}">
+  <div class="host-top">
+    <div class="logo">
+      <span class="tile mark"><img src="/logo.svg" alt="" width="48" height="48"></span>
+      <span class="stack"><span class="word">QUIZ<span class="hy">Y</span></span>
+      <span class="sub">NICKNAME BLACKLIST</span></span>
+    </div>
+    <div class="host-top-actions">
+      <a class="pill" href="/admin">← Admin</a>
+    </div>
+  </div>
+
+  <div class="admin-head">
+    <div>
+      <span class="label">Prohibited words</span>
+      <h1>Nickname blacklist</h1>
+      <p class="hint">Any nickname that contains one of these words is rejected
+        when a player tries to join. Matching is case-insensitive and also
+        catches the word inside a longer nickname.</p>
+    </div>
+    <form class="admin-new" id="bl-add">
+      <input class="field" id="bl-word" placeholder="Add a word" maxlength="40" required>
+      <button class="btn btn-gold" type="submit">+ Add</button>
+    </form>
+  </div>
+
+  <div id="bl-err" class="auth-error" role="alert" style="display:none"></div>
+
+  <div class="bl-list" id="bl-list" aria-label="Blocked words">
+    {% for w in words %}
+    <span class="bl-chip" data-id="{{ w.id }}">
+      <span class="bl-word">{{ w.word }}</span>
+      <button class="bl-x" aria-label="Remove {{ w.word }}" data-id="{{ w.id }}">×</button>
+    </span>
+    {% endfor %}
+  </div>
+</div>
+<script type="module">
+  const root = document.getElementById("bl-root");
+  const CSRF = root.dataset.csrf;
+  const list = document.getElementById("bl-list");
+  const errBox = document.getElementById("bl-err");
+
+  function showErr(m){ errBox.textContent = m; errBox.style.display = m ? "block" : "none"; }
+
+  function render(words){
+    list.innerHTML = "";
+    if(!words.length){ list.innerHTML = '<p class="hint">No blocked words.</p>'; return; }
+    words.forEach((w) => {
+      const chip = document.createElement("span");
+      chip.className = "bl-chip";
+      const s = document.createElement("span");
+      s.className = "bl-word"; s.textContent = w.word;
+      const x = document.createElement("button");
+      x.className = "bl-x"; x.textContent = "×";
+      x.setAttribute("aria-label", "Remove " + w.word);
+      x.addEventListener("click", () => remove(w.id));
+      chip.append(s, x);
+      list.appendChild(chip);
+    });
+  }
+
+  function add(word){
+    return fetch("/admin/api/blacklist", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-CSRF": CSRF },
+      body: JSON.stringify({ word }),
+    }).then(async (r) => {
+      const d = await r.json().catch(() => ({}));
+      if(!r.ok) throw new Error(d.error || "Could not add.");
+      return d.words;
+    });
+  }
+  function remove(id){
+    fetch("/admin/api/blacklist/" + id, {
+      method: "DELETE", headers: { "X-CSRF": CSRF },
+    }).then(async (r) => {
+      const d = await r.json().catch(() => ({}));
+      if(r.ok) render(d.words);
+    });
+  }
+
+  // wire existing chips
+  [...list.querySelectorAll(".bl-x")].forEach((x) =>
+    x.addEventListener("click", () => remove(x.dataset.id)));
+
+  document.getElementById("bl-add").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const input = document.getElementById("bl-word");
+    const word = input.value.trim();
+    if(!word) return;
+    showErr("");
+    add(word).then((words) => { render(words); input.value = ""; input.focus(); })
+             .catch((err) => showErr(err.message));
+  });
+</script>
+{% endblock %}
