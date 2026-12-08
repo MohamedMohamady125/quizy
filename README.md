@@ -31,9 +31,20 @@ owns the clock and the scoring, and drives the shared screen.
 
 ## Installation
 
+**The easy way:** download the ZIP from GitHub (green **Code** button → *Download ZIP*),
+unzip it, and double-click **Start Quizy.command** (Mac) or run:
+
 ```bash
-git clone <this repository>
-cd wapa
+sh start.sh
+```
+
+Quizy sets itself up on the first run, starts, and opens in your browser.
+
+**The manual way:**
+
+```bash
+git clone https://github.com/MohamedMohamady125/quizy.git
+cd quizy
 python3 -m venv venv
 venv/bin/pip install -r requirements.txt
 venv/bin/python run.py
