@@ -31,16 +31,28 @@ owns the clock and the scoring, and drives the shared screen.
 
 ## Installation
 
-**The easy way:** download the ZIP from GitHub (green **Code** button → *Download ZIP*),
-unzip it, and double-click the starter for your system:
-
-- **Mac:** `Start Quizy.command` (first time: right-click → *Open* → *Open*)
-- **Windows:** `Start Quizy.bat` — needs [Python](https://www.python.org/downloads/)
-  installed once, with *"Add python.exe to PATH"* ticked. If Windows Firewall asks,
-  click *Allow* so phones on the Wi-Fi can join.
-- **Raspberry Pi / Linux:** `sh start.sh`
-
+Download the ZIP from GitHub (green **Code** button → *Download ZIP*) and unzip it.
+Then follow the steps for your system — no commands needed on Mac or Windows.
 Quizy sets itself up on the first run, starts, and opens in your browser.
+
+### Mac
+
+1. Open the unzipped `quizy-main` folder.
+2. Double-click **Start Quizy.command**.
+3. First time only: macOS may block it — right-click the file → *Open* → *Open*.
+
+### Windows
+
+1. Install [Python](https://www.python.org/downloads/) once; during the install
+   tick **"Add python.exe to PATH"**.
+2. Open the unzipped `quizy-main` folder and double-click **Start Quizy.bat**.
+3. If Windows Firewall asks, click **Allow** so phones on the Wi-Fi can join.
+
+### Raspberry Pi / Linux
+
+```bash
+sh start.sh
+```
 
 **The manual way:**
 
