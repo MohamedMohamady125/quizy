@@ -43,10 +43,18 @@ Quizy sets itself up on the first run, starts, and opens in your browser.
 
 ### Windows
 
-1. Install [Python](https://www.python.org/downloads/) once; during the install
-   tick **"Add python.exe to PATH"**.
-2. Open the unzipped `quizy-main` folder and double-click **Start Quizy.bat**.
+**Easiest — no Python needed:**
+
+1. Download **Quizy.exe** from the
+   [Releases page](https://github.com/MohamedMohamady125/quizy/releases).
+2. Double-click it. SmartScreen may warn once — click *More info* → *Run anyway*
+   (the file is unsigned, not harmful).
 3. If Windows Firewall asks, click **Allow** so phones on the Wi-Fi can join.
+
+The game opens in your browser; your scores and quizzes are kept in a `data`
+folder next to the exe. Alternatively, from the ZIP: install
+[Python](https://www.python.org/downloads/) once (tick *"Add python.exe to
+PATH"*) and double-click **Start Quizy.bat**.
 
 ### Raspberry Pi / Linux
 

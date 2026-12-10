@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import os
 import secrets
+import sys
 from pathlib import Path
 
 HOST = "0.0.0.0"          # bind on all interfaces so phones on the LAN reach it
@@ -20,7 +21,12 @@ NICKNAME_MAX = 12         # characters
 AVATAR_COUNT = 12         # avatars 0..11 offered to players
 PING_INTERVAL = 20        # seconds; client keep-alive
 
-DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+# In a packaged app (PyInstaller) __file__ lives in a throw-away unpack dir,
+# so persistent data goes next to the executable instead.
+if getattr(sys, "frozen", False):
+    DATA_DIR = Path(sys.executable).resolve().parent / "data"
+else:
+    DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 # WAPA_DB_PATH lets a deployment (or a test) put the SQLite file somewhere other
 # than data/wapa.db — useful when data/ sits on a filesystem that can't host a
 # SQLite database (e.g. certain network mounts).
